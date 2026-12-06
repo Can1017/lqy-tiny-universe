@@ -1078,6 +1078,8 @@ body.is-tab-hidden .twilight-ambience:before,body.is-tab-hidden .twilight-ambien
 .hero-cta-secondary{background:rgba(255,255,255,.1);border:1px solid rgba(220,231,255,.45);color:#eef3ff}
 .hero-cta-secondary:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8);transform:translateY(-2px)}
 .hero-cta-secondary.is-unlocked{background:rgba(111,235,193,.16);border-color:rgba(143,245,212,.55);color:#ddfff3}
+.intro-portrait{border-radius:14px;padding:12px 12px 14px;right:auto!important;top:auto!important}
+.intro-portrait img{aspect-ratio:3/4!important;border-radius:8px;height:auto!important;max-height:430px;object-fit:cover!important;object-position:center 20%!important;width:100%!important}
 .experience-front{position:relative}
 .experience-flip-hint{background:rgba(17,27,76,.72);border:1px solid rgba(232,240,255,.36);border-radius:999px;bottom:10px;color:#eef3ff;font:500 10px/1 var(--sans);letter-spacing:.04em;opacity:0;padding:5px 9px;pointer-events:none;position:absolute;right:10px;transform:translateY(4px);transition:opacity .32s ease,transform .32s ease}
 .experience-card.active:not(.flipped) .experience-flip-hint{opacity:.92;transform:translateY(0)}
