@@ -1,5 +1,6 @@
 /*
- * 页面交互区：已包含图片懒加载、视频互斥播放、联系方式一键复制及服务端隐私解锁联动。
+ * 页面交互区：阅读进度条、滚动入场编排、视频互斥播放、手势/键盘翻页、
+ * 联系方式一键复制及 Cloudflare 服务端隐私解锁联动。
  */
 (() => {
   const data = window.portfolioContent;
@@ -7,6 +8,44 @@
   const $ = (selector) => document.querySelector(selector);
   const html = (value) => String(value ?? '');
   const withBreaks = (value) => html(value).replace(/\n/g, '<br />');
+
+  // 页面切至后台时暂停环境微动画，减少 CPU/GPU 消耗。
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('is-tab-hidden', document.hidden);
+  });
+
+  // 顶部极细阅读进度条（纯 transform: scaleX，零重排）。
+  const progressBar = $('#scroll-progress-bar');
+  let progressRaf = 0;
+  const syncScrollProgress = () => {
+    progressRaf = 0;
+    if (!progressBar) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  const scheduleScrollProgress = () => {
+    if (!progressRaf) progressRaf = requestAnimationFrame(syncScrollProgress);
+  };
+  window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+  window.addEventListener('resize', scheduleScrollProgress, { passive: true });
+  syncScrollProgress();
+
+  // 滚动入场编排（IntersectionObserver + 尊重 prefers-reduced-motion）。
+  const revealNodes = [...document.querySelectorAll('[data-reveal]')];
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealNodes.forEach((node) => node.classList.add('is-revealed'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    revealNodes.forEach((node) => revealObserver.observe(node));
+  }
 
   // 视频互斥播放：任意视频开始播放时，自动暂停页面内其他正在播放的视频。
   document.addEventListener('play', (event) => {
@@ -37,6 +76,18 @@
     }
   };
 
+  // 首屏 HR 解锁 / 联系按钮联动
+  const heroUnlockCta = $('#hero-unlock-cta');
+  if (heroUnlockCta) {
+    heroUnlockCta.addEventListener('click', () => {
+      if (window.PortfolioPrivacy?.isUnlocked()) {
+        $('#contact')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.PortfolioPrivacy?.openModal();
+      }
+    });
+  }
+
   // 图片放大预览：点击背景、关闭按钮或按 Esc 均可退出。
   const lightbox = document.createElement('div');
   lightbox.className = 'image-lightbox';
@@ -62,15 +113,29 @@
     if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
   });
 
-  // 移动端导航与滚动中的当前章节提示。
+  // 移动端导航：支持自动收起 + 滚动高亮当前章节。
   const nav = $('.main-nav');
   const navToggle = $('.nav-toggle');
-  if (nav && navToggle) navToggle.addEventListener('click', () => {
-    const opened = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(opened));
-  });
-  const navLinks = [...document.querySelectorAll('.main-nav a')];
   const siteHeader = $('.site-header');
+  const closeMobileNav = () => {
+    if (!nav || !navToggle) return;
+    nav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const opened = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(opened));
+    });
+    document.addEventListener('click', (event) => {
+      if (nav.classList.contains('open') && !siteHeader?.contains(event.target)) {
+        closeMobileNav();
+      }
+    });
+  }
+  const navLinks = [...document.querySelectorAll('.main-nav a')];
+  navLinks.forEach((link) => link.addEventListener('click', closeMobileNav));
   const syncHeaderTransparency = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
   window.addEventListener('scroll', syncHeaderTransparency, { passive: true });
   syncHeaderTransparency();
@@ -89,16 +154,17 @@
   const skillLines = $('#skill-lines');
   if (skillLines) skillLines.innerHTML = data.skills.map((skill, index) => `<article><span>0${index + 1}</span><b>${html(skill.title)}</b><p>${html(skill.text)}</p></article>`).join('');
 
-  // 扇形时间轴
+  // 扇形时间轴（含卡片翻面提示、GPU 合成层刻度、触摸滑动与键盘切换）
   const experienceStage = $('#experience-stage');
   const experienceTimeline = $('#experience-timeline');
   const experiencePrev = $('#experience-prev');
   const experienceNext = $('#experience-next');
+  let stepExperience = null;
   if (experienceStage && experienceTimeline && experiencePrev && experienceNext) {
     const items = data.experience?.length ? data.experience : data.education.map((item, index) => ({ ...item, year: item.time, subtitle: '教育经历', image: data.gallery[index]?.image || data.profilePhoto }));
     let activeExperience = Math.min(2, items.length - 1);
     const relativePosition = (index) => index - activeExperience;
-    experienceStage.innerHTML = items.map((item, index) => `<button class="experience-card" type="button" data-index="${index}" aria-label="查看 ${html(item.title)}"><span class="experience-card-inner"><span class="experience-card-face experience-front"><img loading="lazy" decoding="async" src="${html(item.image)}" alt="${html(item.title)}"><span><small>${html(item.year)} / ${html(item.subtitle)}</small><b>${withBreaks(item.title)}</b></span></span><span class="experience-card-face experience-back"><small>${html(item.year)} / ${html(item.subtitle)}</small><b>${withBreaks(item.title)}</b><p>${html(item.description).replace(/\n/g, '<br />')}</p></span></span></button>`).join('');
+    experienceStage.innerHTML = items.map((item, index) => `<button class="experience-card" type="button" data-index="${index}" aria-label="查看 ${html(item.title)}"><span class="experience-card-inner"><span class="experience-card-face experience-front"><img loading="lazy" decoding="async" src="${html(item.image)}" alt="${html(item.title)}"><span><small>${html(item.year)} / ${html(item.subtitle)}</small><b>${withBreaks(item.title)}</b></span><em class="experience-flip-hint" aria-hidden="true">点击翻面 ↻</em></span><span class="experience-card-face experience-back"><small>${html(item.year)} / ${html(item.subtitle)}</small><b>${withBreaks(item.title)}</b><p>${html(item.description).replace(/\n/g, '<br />')}</p><em class="experience-flip-hint-back" aria-hidden="true">再次点击翻回 ↺</em></span></span></button>`).join('');
     experienceTimeline.innerHTML = `<span class="timeline-arc"></span><span class="timeline-hand"></span><span class="timeline-track">${items.map((item, index) => `<button type="button" data-index="${index}"><i></i><span>${html(item.year)}</span></button>`).join('')}</span>`;
     const positionTimelineTicks = () => {
       const width = experienceTimeline.getBoundingClientRect().width;
@@ -111,8 +177,8 @@
       experienceTimeline.querySelectorAll('.timeline-track button').forEach((tick, index) => {
         const offset = index - activeExperience;
         const angle = offset * step;
-        tick.style.setProperty('--tick-x', `${centerX + radius * Math.sin(angle)}px`);
-        tick.style.setProperty('--tick-y', `${dialTop + radius - radius * Math.cos(angle)}px`);
+        tick.style.setProperty('--tick-x', `${(centerX + radius * Math.sin(angle)).toFixed(2)}px`);
+        tick.style.setProperty('--tick-y', `${(dialTop + radius - radius * Math.cos(angle)).toFixed(2)}px`);
       });
     };
     const updateExperience = () => {
@@ -130,6 +196,7 @@
       activeExperience = Math.max(0, Math.min(items.length - 1, activeExperience + step));
       updateExperience();
     };
+    stepExperience = moveExperience;
     experienceStage.querySelectorAll('[data-index]').forEach((card) => card.addEventListener('click', () => {
       const index = Number(card.dataset.index);
       if (index === activeExperience) card.classList.toggle('flipped');
@@ -139,6 +206,24 @@
     experiencePrev.addEventListener('click', () => moveExperience(-1));
     experienceNext.addEventListener('click', () => moveExperience(1));
     window.addEventListener('resize', positionTimelineTicks, { passive: true });
+
+    // 移动端左右滑动切换经历卡片
+    let touchStartX = 0;
+    let touchStartY = 0;
+    experienceStage.addEventListener('touchstart', (event) => {
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
+    experienceStage.addEventListener('touchend', (event) => {
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        moveExperience(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
     updateExperience();
   }
 
@@ -148,56 +233,66 @@
   let rerenderWriting = () => {};
   if (writingList && writingDetail) {
     let activeWriting = 0;
-    const showWriting = (index) => {
-      activeWriting = index;
+    let switchTimer = 0;
+    const renderWritingContent = (index) => {
       const work = data.works[index];
-      writingList.querySelectorAll('button').forEach((button, buttonIndex) => button.classList.toggle('active', buttonIndex === index));
-      writingDetail.classList.remove('is-open');
-      window.setTimeout(() => {
-        const story = Array.isArray(work.story) && work.story.length
-          ? `<div class="detail-story">${work.story.map((paragraph) => `<p>${html(paragraph)}</p>`).join('')}</div>`
-          : '';
-        const idea = work.idea
-          ? `<aside class="detail-note"><b>创作想法</b><p>${html(work.idea)}</p></aside>`
-          : '';
-        const workImage = window.p3WorkMedia?.[index];
-        const videoPreviewTime = index === 1 ? 1 : .1;
-        const media = work.videoSrc
-          ? `<div class="work-media-card work-video-card"><video class="work-video-preview" data-preview-time="${videoPreviewTime}" preload="metadata" playsinline><source src="${html(work.videoSrc)}" type="video/mp4">当前浏览器暂不支持视频播放。</video><button class="work-video-play work-media-action" type="button" aria-label="播放${html(work.title)}"><i>▶</i><span>点击播放</span></button></div>`
-          : workImage
-            ? `<button class="work-media-card work-image-button" type="button" data-lightbox-src="${html(workImage.src)}" data-lightbox-alt="${html(workImage.alt)}" data-locked="${workImage.locked ? 'true' : 'false'}" aria-label="${workImage.locked ? '解锁查看实拍原图' : `放大查看${html(workImage.alt)}`}"><img loading="lazy" decoding="async" src="${html(workImage.src)}" alt="${html(workImage.alt)}"><span class="work-media-action">${workImage.locked ? '解锁看原图 🔒' : '点击放大 ↗'}</span></button>`
-            : `<div class="video-slot"><span>▶</span>${html(work.video)}</div>`;
-        writingDetail.innerHTML = `<p class="detail-code">WORK / ${String(index + 1).padStart(2, '0')} · ${html(work.category)}</p><h3>${html(work.title)}</h3><div class="detail-copy"><p class="detail-label">${html(work.label)}</p><p class="detail-summary">${html(work.summary)}</p>${story}${idea}</div><div class="detail-bottom"><div class="detail-meta"><p><b>完成内容</b>${html(work.stats)}</p><p><b>项目注记</b>${html(work.award)}</p></div>${media}</div>`;
-        writingDetail.querySelector('.work-image-button')?.addEventListener('click', (event) => {
-          const button = event.currentTarget;
-          if (button.dataset.locked === 'true') {
-            window.PortfolioPrivacy?.openModal('该实践现场照片包含人物与院校标识，请输入访问口令解锁原图。');
-            return;
-          }
-          openLightbox(button.dataset.lightboxSrc, button.dataset.lightboxAlt);
-        });
-        writingDetail.querySelector('.work-video-play')?.addEventListener('click', async (event) => {
-          const card = event.currentTarget.closest('.work-video-card');
-          const video = card.querySelector('.work-video-preview');
-          card.classList.add('is-playing');
-          video.controls = true;
-          video.currentTime = 0;
-          try { await video.play(); }
-          catch (_) { card.classList.remove('is-playing'); video.controls = false; }
-        });
-        const previewVideo = writingDetail.querySelector('.work-video-preview');
-        if (previewVideo) {
-          const seekToPreview = () => { previewVideo.currentTime = Number(previewVideo.dataset.previewTime || .1); };
-          if (previewVideo.readyState >= 1) seekToPreview();
-          else previewVideo.addEventListener('loadedmetadata', seekToPreview, { once: true });
+      const story = Array.isArray(work.story) && work.story.length
+        ? `<div class="detail-story">${work.story.map((paragraph) => `<p>${html(paragraph)}</p>`).join('')}</div>`
+        : '';
+      const idea = work.idea
+        ? `<aside class="detail-note"><b>创作想法</b><p>${html(work.idea)}</p></aside>`
+        : '';
+      const workImage = window.p3WorkMedia?.[index];
+      const videoPreviewTime = index === 1 ? 1 : .1;
+      const media = work.videoSrc
+        ? `<div class="work-media-card work-video-card"><video class="work-video-preview" data-preview-time="${videoPreviewTime}" preload="metadata" playsinline><source src="${html(work.videoSrc)}" type="video/mp4">当前浏览器暂不支持视频播放。</video><button class="work-video-play work-media-action" type="button" aria-label="播放${html(work.title)}"><i>▶</i><span>点击播放</span></button></div>`
+        : workImage
+          ? `<button class="work-media-card work-image-button" type="button" data-lightbox-src="${html(workImage.src)}" data-lightbox-alt="${html(workImage.alt)}" data-locked="${workImage.locked ? 'true' : 'false'}" aria-label="${workImage.locked ? '解锁查看实拍原图' : `放大查看${html(workImage.alt)}`}"><img loading="lazy" decoding="async" src="${html(workImage.src)}" alt="${html(workImage.alt)}"><span class="work-media-action">${workImage.locked ? '解锁看原图 🔒' : '点击放大 ↗'}</span></button>`
+          : `<div class="video-slot"><span>▶</span>${html(work.video)}</div>`;
+      writingDetail.innerHTML = `<p class="detail-code">WORK / ${String(index + 1).padStart(2, '0')} · ${html(work.category)}</p><h3>${html(work.title)}</h3><div class="detail-copy"><p class="detail-label">${html(work.label)}</p><p class="detail-summary">${html(work.summary)}</p>${story}${idea}</div><div class="detail-bottom"><div class="detail-meta"><p><b>完成内容</b>${html(work.stats)}</p><p><b>项目注记</b>${html(work.award)}</p></div>${media}</div>`;
+      writingDetail.querySelector('.work-image-button')?.addEventListener('click', (event) => {
+        const button = event.currentTarget;
+        if (button.dataset.locked === 'true') {
+          window.PortfolioPrivacy?.openModal('该实践现场照片包含人物与院校标识，请输入访问口令解锁原图。');
+          return;
         }
-        writingDetail.classList.add('is-open');
-      }, 80);
+        openLightbox(button.dataset.lightboxSrc, button.dataset.lightboxAlt);
+      });
+      writingDetail.querySelector('.work-video-play')?.addEventListener('click', async (event) => {
+        const card = event.currentTarget.closest('.work-video-card');
+        const video = card.querySelector('.work-video-preview');
+        card.classList.add('is-playing');
+        video.controls = true;
+        video.currentTime = 0;
+        try { await video.play(); }
+        catch (_) { card.classList.remove('is-playing'); video.controls = false; }
+      });
+      const previewVideo = writingDetail.querySelector('.work-video-preview');
+      if (previewVideo) {
+        const seekToPreview = () => { previewVideo.currentTime = Number(previewVideo.dataset.previewTime || .1); };
+        if (previewVideo.readyState >= 1) seekToPreview();
+        else previewVideo.addEventListener('loadedmetadata', seekToPreview, { once: true });
+      }
     };
-    rerenderWriting = () => showWriting(activeWriting);
+    const showWriting = (index, immediate = false) => {
+      activeWriting = index;
+      writingList.querySelectorAll('button').forEach((button, buttonIndex) => button.classList.toggle('active', buttonIndex === index));
+      window.clearTimeout(switchTimer);
+      if (immediate) {
+        renderWritingContent(index);
+        writingDetail.classList.add('is-open');
+        return;
+      }
+      writingDetail.classList.remove('is-open');
+      switchTimer = window.setTimeout(() => {
+        renderWritingContent(index);
+        requestAnimationFrame(() => writingDetail.classList.add('is-open'));
+      }, 110);
+    };
+    rerenderWriting = () => showWriting(activeWriting, true);
     writingList.innerHTML = data.works.map((work, index) => `<button class="${index === 0 ? 'active' : ''}" type="button"><span>${String(index + 1).padStart(2, '0')}</span><b>${html(work.category)}</b><i>↗</i></button>`).join('');
     writingList.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => showWriting(index)));
-    showWriting(activeWriting);
+    showWriting(activeWriting, true);
   }
 
   // 影像书
@@ -206,6 +301,7 @@
   const bookNext = $('#book-next');
   const bookDots = $('#book-dots');
   const bookCount = $('#book-count');
+  let stepBook = null;
   if (visualBook && bookPrev && bookNext && bookDots && bookCount) {
     const album = window.P4_ALBUM;
     if (!album) return;
@@ -388,18 +484,21 @@
         if (!bookStage) return;
         bookStage.classList.toggle('is-inner-turning', event.data === 'flipping');
       });
-      bookPrev.addEventListener('click', () => {
+      const goPrevBook = () => {
         if (coverState === 'back-closed') return openBackCover();
         if (coverState !== 'open') return;
         if (book.getCurrentPageIndex() === 0) return closeFrontCover();
         book.flipPrev('top');
-      });
-      bookNext.addEventListener('click', () => {
+      };
+      const goNextBook = () => {
         if (coverState === 'front-closed') return openFrontCover();
         if (coverState !== 'open') return;
         if (book.getCurrentPageIndex() === lastInnerPage) return closeBackCover();
         book.flipNext('top');
-      });
+      };
+      stepBook = (dir) => (dir < 0 ? goPrevBook() : goNextBook());
+      bookPrev.addEventListener('click', goPrevBook);
+      bookNext.addEventListener('click', goNextBook);
       const videoFrame = visualBook.querySelector('.album-video-frame');
       protectPageInteraction(videoFrame);
       videoFrame?.addEventListener('click', async (event) => {
@@ -433,6 +532,23 @@
       visualBook.innerHTML = '<p class="book-fallback">影像书正在加载，请稍后刷新页面。</p>';
     }
   }
+
+  // 键盘左右方向键：当经历区或影像书处于视口中央时可快捷翻页
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (document.body.classList.contains('privacy-modal-open') || document.body.classList.contains('lightbox-open')) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const dir = event.key === 'ArrowRight' ? 1 : -1;
+    const midY = window.innerHeight * 0.5;
+    const expRect = $('#experience')?.getBoundingClientRect();
+    const visRect = $('#visual')?.getBoundingClientRect();
+    if (expRect && expRect.top < midY && expRect.bottom > midY && stepExperience) {
+      stepExperience(dir);
+    } else if (visRect && visRect.top < midY && visRect.bottom > midY && stepBook) {
+      stepBook(dir);
+    }
+  });
 
   // 运营页
   const metrics = $('#metric-strip');
@@ -539,6 +655,10 @@
   // 服务端解锁回调
   window.PortfolioPrivacy?.onUnlock(({ payload, assets }) => {
     const identity = payload.identity || {};
+    if (heroUnlockCta) {
+      heroUnlockCta.textContent = '查看联系方式 ↓';
+      heroUnlockCta.classList.add('is-unlocked');
+    }
     if (profilePhoto) {
       if (assets.profilePhoto) profilePhoto.src = assets.profilePhoto;
       if (identity.portraitAlt) profilePhoto.alt = identity.portraitAlt;

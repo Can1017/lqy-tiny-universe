@@ -4,15 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#121b69" />
   <meta id="meta-description" name="description" content="林星野｜校招短视频编导个人作品集" />
   <title>林星野｜校招短视频编导作品集</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" as="image" href="assets/images/cosmic-hero.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="assets/fonts/latin.css?v=20261206-1" />
-  <link rel="stylesheet" href="assets/fonts/noto-sans-sc.css?v=20261206-1" />
-  <link rel="stylesheet" href="assets/fonts/noto-serif-sc.css?v=20261206-1" />
-  <link rel="stylesheet" href="styles.css?v=20261206-1" />
+  <link rel="stylesheet" href="assets/fonts/latin.css?v=20261206-2" />
+  <link rel="stylesheet" href="assets/fonts/noto-sans-sc.css?v=20261206-2" />
+  <link rel="stylesheet" href="assets/fonts/noto-serif-sc.css?v=20261206-2" />
+  <link rel="stylesheet" href="styles.css?v=20261206-2" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <div class="twilight-ambience" aria-hidden="true"><span class="ambient-butterfly butterfly-a"></span><span class="ambient-butterfly butterfly-b"></span><span class="ambient-butterfly butterfly-c"></span><span class="ambient-glow glow-a"></span><span class="ambient-glow glow-b"></span></div>
   <header class="site-header">
     <a class="brand" href="#intro"><span class="brand-mark" data-private="brandMark">N</span><span data-private="brandName">林星野的作品小宇宙</span></a>
@@ -30,41 +33,51 @@
   <main>
     <section id="intro" class="intro-section section">
       <div class="cosmos-atmosphere" aria-hidden="true"><i class="star star-one"></i><i class="star star-two"></i><i class="star star-three"></i><i class="butterfly butterfly-one">✦</i><i class="butterfly butterfly-two">✧</i></div>
-      <div class="intro-copy"><p class="section-no" data-private="section01">01 / NOVA’S LITTLE UNIVERSE</p><p class="intro-kicker">短视频编导 · 用感受抵达故事</p><h1>在我的小宇宙里，<br /><span>会讲故事，</span><br /><em>也会把故事拍下来。</em></h1><p class="intro-lede" data-private-html="introLedeHtml">Hello，我是林星野，一个把细碎感受写进脚本、把生活光影留在镜头里的人。<br />擅长文案编辑、摄影、策划。<br />想用心打造能够产生共鸣与回响的作品。</p><div class="orbit-notes"><span>敏感地感受</span><span>认真地记录</span><span>完整地执行</span></div></div>
-      <figure class="intro-portrait"><span>WITH MY CAMERA</span><img id="profile-photo" src="assets/images/public-portrait.svg" width="768" height="1024" alt="创作者星空剪影插画" /><figcaption data-private-html="portraitCaptionHtml">LIN XINGYE<br />CONTENT &amp; VIDEO</figcaption></figure>
+      <div class="intro-copy">
+        <p class="section-no" data-private="section01">01 / NOVA’S LITTLE UNIVERSE</p>
+        <p class="intro-kicker">短视频编导 · 用感受抵达故事</p>
+        <h1>在我的小宇宙里，<br /><span>会讲故事，</span><br /><em>也会把故事拍下来。</em></h1>
+        <p class="intro-lede" data-private-html="introLedeHtml">Hello，我是林星野，一个把细碎感受写进脚本、把生活光影留在镜头里的人。<br />擅长文案编辑、摄影、策划。<br />想用心打造能够产生共鸣与回响的作品。</p>
+        <div class="orbit-notes"><span>敏感地感受</span><span>认真地记录</span><span>完整地执行</span></div>
+        <div class="hero-cta-row">
+          <a class="hero-cta-primary" href="#writing">查看代表作品 <span aria-hidden="true">↓</span></a>
+          <button id="hero-unlock-cta" class="hero-cta-secondary" type="button">HR 解锁完整简历</button>
+        </div>
+      </div>
+      <figure class="intro-portrait"><span>WITH MY CAMERA</span><img id="profile-photo" src="assets/images/public-portrait.svg" width="768" height="1024" decoding="async" fetchpriority="high" alt="创作者星空剪影插画" /><figcaption data-private-html="portraitCaptionHtml">LIN XINGYE<br />CONTENT &amp; VIDEO</figcaption></figure>
     </section>
 
     <section id="experience" class="experience-section section">
-      <div class="section-title"><p class="section-no">02 / EXPERIENCE</p><h2>每一步，<em>都算数。</em></h2></div>
-      <p class="experience-lede">我习惯沉下心记录普通人的故事，始终相信相信的力量。</p>
-      <div id="skill-lines" class="skill-lines" aria-label="短视频编导实操能力"><p>正在加载技能…</p></div>
+      <div class="section-title" data-reveal><p class="section-no">02 / EXPERIENCE</p><h2>每一步，<em>都算数。</em></h2></div>
+      <p class="experience-lede" data-reveal>我习惯沉下心记录普通人的故事，始终相信相信的力量。</p>
+      <div id="skill-lines" class="skill-lines" data-reveal aria-label="短视频编导实操能力"><p>正在加载技能…</p></div>
       <div id="experience-stage" class="experience-stage" aria-label="经历时间轴卡片"><p>正在排开经历…</p></div>
       <div class="experience-nav"><button id="experience-prev" type="button" aria-label="上一段经历">←</button><div id="experience-timeline" class="experience-timeline"></div><button id="experience-next" type="button" aria-label="下一段经历">→</button></div>
     </section>
 
     <section id="writing" class="writing-section section">
-      <div class="section-title writing-title"><p class="section-no">03 / WRITING</p><h2>在开拍之前，<em>先写一遍。</em></h2><p>我是一个对光影、语气和沉默都很敏感的人。万物落进视野时，脑海总会先慢慢酝酿：这一秒为什么动人，它还可以怎样被讲述。于是我先用文字留住思绪，再把想象拆成镜头，让那些转瞬即逝的感受真正落地。</p></div>
-      <div class="writing-layout"><div id="writing-list" class="writing-list" aria-label="文案作品目录"><p>正在整理作品…</p></div><article id="writing-detail" class="writing-detail"><p>正在翻开作品…</p></article></div>
+      <div class="section-title writing-title" data-reveal><p class="section-no">03 / WRITING</p><h2>在开拍之前，<em>先写一遍。</em></h2><p>我是一个对光影、语气和沉默都很敏感的人。万物落进视野时，脑海总会先慢慢酝酿：这一秒为什么动人，它还可以怎样被讲述。于是我先用文字留住思绪，再把想象拆成镜头，让那些转瞬即逝的感受真正落地。</p></div>
+      <div class="writing-layout" data-reveal><div id="writing-list" class="writing-list" aria-label="文案作品目录"><p>正在整理作品…</p></div><article id="writing-detail" class="writing-detail"><p>正在翻开作品…</p></article></div>
     </section>
 
     <section id="visual" class="visual-section section">
-      <div class="section-title visual-title"><p class="section-no">04 / VISUAL DIARY</p><h2>光落下来的时候，<em>我在看。</em></h2><p>有些美好不需要被解释：一束晚光、一次回头、风掠过树叶的声音。我把它们收进这本会翻页的影像日记。</p></div>
-      <div class="book-stage"><button id="book-prev" class="book-side book-side-prev" type="button" aria-label="上一页"></button><div id="visual-book" class="visual-book" aria-label="影像翻页书"><p>正在装订影像笔记…</p></div><button id="book-next" class="book-side book-side-next" type="button" aria-label="下一页"></button></div>
+      <div class="section-title visual-title" data-reveal><p class="section-no">04 / VISUAL DIARY</p><h2>光落下来的时候，<em>我在看。</em></h2><p>有些美好不需要被解释：一束晚光、一次回头、风掠过树叶的声音。我把它们收进这本会翻页的影像日记。</p></div>
+      <div class="book-stage" data-reveal><button id="book-prev" class="book-side book-side-prev" type="button" aria-label="上一页"></button><div id="visual-book" class="visual-book" aria-label="影像翻页书"><p>正在装订影像笔记…</p></div><button id="book-next" class="book-side book-side-next" type="button" aria-label="下一页"></button></div>
       <div class="book-nav"><div id="book-dots" class="book-dots"></div><span id="book-count">01 / 07</span></div>
     </section>
 
     <section id="signals" class="social-section section">
-      <div class="social-head"><div><p class="section-no">05 / MULTI-PLATFORM</p><h2>内容被看见，<br /><em>也被回应。</em></h2></div><p class="social-intro">一次发布不是终点。我会把不同平台的反馈，带回下一次选题、标题和节奏里。</p><div id="metric-strip" class="metric-strip"><p>正在加载数据…</p></div></div>
+      <div class="social-head" data-reveal><div><p class="section-no">05 / MULTI-PLATFORM</p><h2>内容被看见，<br /><em>也被回应。</em></h2></div><p class="social-intro">一次发布不是终点。我会把不同平台的反馈，带回下一次选题、标题和节奏里。</p><div id="metric-strip" class="metric-strip"><p>正在加载数据…</p></div></div>
       <div id="social-grid" class="social-grid" aria-label="多平台内容样机展示"><p>正在排版内容…</p></div>
-      <div class="social-closure"><p>从选题、脚本到拍摄和分发，我会为不同平台重新安排叙事节奏：短视频先抓住情绪与停留，图文再补足信息和细节；每一轮数据反馈，都会回到下一次内容决策里。</p><div id="social-links" class="social-links" aria-label="文章原文链接"></div></div>
+      <div class="social-closure" data-reveal><p>从选题、脚本到拍摄和分发，我会为不同平台重新安排叙事节奏：短视频先抓住情绪与停留，图文再补足信息和细节；每一轮数据反馈，都会回到下一次内容决策里。</p><div id="social-links" class="social-links" aria-label="文章原文链接"></div></div>
     </section>
 
     <section id="contact" class="contact-section section">
-      <div class="contact-copy"><p class="section-no">06 / RECEIPTS &amp; LETTERS</p><h2>把认真留下来，<br /><em>也把下一次打开。</em></h2><p>每一张票根，都是一次项目里真实发生过的投入。</p></div>
-      <div id="honor-tickets" class="honor-tickets"><p>正在归档荣誉…</p></div>
-      <div class="contact-letter"><p class="letter-label">TO THE NEXT COLLABORATOR</p><h3 data-private="contactHeading">你好，我是林星野。</h3><p>期待加入一个愿意认真做内容的团队：一起从一个模糊的想法出发，拍成具体、动人又有效的作品。</p><div id="contact-list" class="contact-list"><span>加载联系信息中…</span></div><span class="letter-sign" data-private="letterSign">NOVA / 2026</span></div>
+      <div class="contact-copy" data-reveal><p class="section-no">06 / RECEIPTS &amp; LETTERS</p><h2>把认真留下来，<br /><em>也把下一次打开。</em></h2><p>每一张票根，都是一次项目里真实发生过的投入。</p></div>
+      <div id="honor-tickets" class="honor-tickets" data-reveal><p>正在归档荣誉…</p></div>
+      <div class="contact-letter" data-reveal><p class="letter-label">TO THE NEXT COLLABORATOR</p><h3 data-private="contactHeading">你好，我是林星野。</h3><p>期待加入一个愿意认真做内容的团队：一起从一个模糊的想法出发，拍成具体、动人又有效的作品。</p><div id="contact-list" class="contact-list"><span>加载联系信息中…</span></div><span class="letter-sign" data-private="letterSign">NOVA / 2026</span></div>
     </section>
   </main>
   <footer><span data-private="footerCopy">© 2026 林星野 · 校招短视频编导作品集</span><a href="#intro">回到顶部 ↑</a></footer>
-  <script defer src="content/site-content.js?v=20261206-1"></script><script defer src="content/p4-album.js?v=20261206-1"></script><script defer src="content/p3-work-media.js?v=20261206-1"></script><script defer src="content/p5-posts.js?v=20261206-1"></script><script defer src="privacy.js?v=20261206-1"></script><script defer src="assets/vendor/page-flip.browser.min.js"></script><script defer src="app.js?v=20261206-1"></script>
+  <script defer src="content/site-content.js?v=20261206-2"></script><script defer src="content/p4-album.js?v=20261206-2"></script><script defer src="content/p3-work-media.js?v=20261206-2"></script><script defer src="content/p5-posts.js?v=20261206-2"></script><script defer src="privacy.js?v=20261206-2"></script><script defer src="assets/vendor/page-flip.browser.min.js"></script><script defer src="app.js?v=20261206-2"></script>
 </body></html>
