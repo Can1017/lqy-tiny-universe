@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 880" role="img" aria-label="省级媒体专题报道脱敏样机">
+  <rect x="6" y="6" width="408" height="868" rx="54" fill="#141824" stroke="#30364a" stroke-width="5"/>
+  <rect x="18" y="18" width="384" height="844" rx="44" fill="#ffffff"/>
+  <circle cx="210" cy="40" r="9" fill="#141824"/>
+  <text x="210" y="92" text-anchor="middle" fill="#6b748f" font-family="sans-serif" font-size="13">省级媒体 · 校园动态专题</text>
+  <line x1="34" y1="114" x2="386" y2="114" stroke="#ebedf3"/>
+  <text x="38" y="156" fill="#161b2c" font-family="serif" font-size="21" font-weight="700">青春赋能乡村：暑期实践团以</text>
+  <text x="38" y="188" fill="#161b2c" font-family="serif" font-size="21" font-weight="700">电商、教育、文化点亮振兴之路</text>
+  <text x="38" y="218" fill="#8b94ad" font-family="sans-serif" font-size="12">2025-07 · 全媒体宣传报道（署名与校名已脱敏）</text>
+  <!-- Article paragraph lines -->
+  <g fill="#3a435c" font-family="sans-serif" font-size="13">
+    <text x="38" y="264">暑期社会实践团深入基层乡镇开展乡村振兴实践，</text>
+    <text x="38" y="288">围绕“青春支教、电商助农、文化传播”三大主线，</text>
+    <text x="38" y="312">通过图文新闻、直播带货与短视频矩阵记录现场，</text>
+    <text x="38" y="336">形成线上线下联动的立体化传播成果。</text>
+  </g>
+  <!-- Redacted photo box -->
+  <rect x="38" y="370" width="344" height="214" rx="14" fill="#eef3ff" stroke="#cad8ff"/>
+  <text x="210" y="468" text-anchor="middle" fill="#1847b8" font-family="serif" font-size="18" font-weight="600">社会实践合照与报道原文</text>
+  <text x="210" y="498" text-anchor="middle" fill="#5e72a8" font-family="sans-serif" font-size="12">包含团队横幅、学校名称及通讯员实名</text>
+  <g fill="#3a435c" font-family="sans-serif" font-size="13">
+    <text x="38" y="628">系列助农直播累计观看量超 1,600 人次，</text>
+    <text x="38" y="652">单场点赞突破 12.5 万，全网累计曝光 10.2w+。</text>
+  </g>
+  <rect x="44" y="756" width="332" height="58" rx="14" fill="#eef3ff" stroke="#bfd1ff"/>
+  <text x="210" y="782" text-anchor="middle" fill="#1847b8" font-family="sans-serif" font-size="13" font-weight="600">🔒 报道署名与院校信息已隐藏</text>
+  <text x="210" y="802" text-anchor="middle" fill="#5e72a8" font-family="sans-serif" font-size="11">解锁完整版可查看原文截图及外链</text>
+</svg>

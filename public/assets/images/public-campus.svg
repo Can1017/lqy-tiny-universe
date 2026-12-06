@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="校园光影概念插画">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87b5f8"/>
+      <stop offset="55%" stop-color="#d8e6ff"/>
+      <stop offset="100%" stop-color="#fce7d2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8eb5e8"/>
+      <stop offset="100%" stop-color="#4e78ba"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="176" cy="148" r="56" fill="#fff7df" opacity="0.86"/>
+  <path d="M0 330 Q200 280 420 326 T800 310 L800 420 L0 420 Z" fill="#6b91c4" opacity="0.38"/>
+  <!-- Stylized library silhouette -->
+  <rect x="120" y="218" width="230" height="148" rx="6" fill="#d99766"/>
+  <rect x="178" y="218" width="114" height="148" fill="#89a8cf" opacity="0.75"/>
+  <rect x="460" y="246" width="210" height="120" rx="6" fill="#c78358"/>
+  <g fill="#f7f2e8" opacity="0.65">
+    <rect x="140" y="244" width="22" height="18"/><rect x="140" y="276" width="22" height="18"/><rect x="140" y="308" width="22" height="18"/>
+    <rect x="308" y="244" width="22" height="18"/><rect x="308" y="276" width="22" height="18"/><rect x="308" y="308" width="22" height="18"/>
+    <rect x="488" y="268" width="28" height="20"/><rect x="534" y="268" width="28" height="20"/><rect x="580" y="268" width="28" height="20"/>
+  </g>
+  <!-- Trees & lake -->
+  <path d="M0 366 Q110 340 240 366 T520 366 T800 356 L800 412 L0 412 Z" fill="#4f8564"/>
+  <rect x="0" y="408" width="800" height="192" fill="url(#water)"/>
+  <g stroke="#fff" stroke-opacity="0.35" stroke-width="2">
+    <line x1="150" y1="448" x2="310" y2="448"/>
+    <line x1="470" y1="472" x2="620" y2="472"/>
+    <line x1="210" y1="504" x2="390" y2="504"/>
+  </g>
+  <rect x="28" y="28" width="210" height="34" rx="17" fill="#0d225c" fill-opacity="0.68"/>
+  <text x="133" y="50" text-anchor="middle" fill="#eaf0ff" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.5">CAMPUS · PRIVACY MODE</text>
+</svg>

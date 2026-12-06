@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 880" role="img" aria-label="视频号校园栏目脱敏样机">
+  <rect x="6" y="6" width="408" height="868" rx="54" fill="#141824" stroke="#30364a" stroke-width="5"/>
+  <rect x="18" y="18" width="384" height="844" rx="44" fill="#f6f7fb"/>
+  <circle cx="210" cy="40" r="9" fill="#141824"/>
+  <text x="48" y="46" fill="#222" font-family="sans-serif" font-size="14" font-weight="600">19:20</text>
+  <!-- Account Header -->
+  <circle cx="78" cy="148" r="36" fill="#dce7ff" stroke="#1847b8" stroke-width="3"/>
+  <text x="78" y="155" text-anchor="middle" fill="#1847b8" font-family="serif" font-size="22" font-weight="700">校媒</text>
+  <text x="132" y="142" fill="#181c2b" font-family="sans-serif" font-size="21" font-weight="700">某高校学院官微</text>
+  <text x="132" y="168" fill="#6d7691" font-family="sans-serif" font-size="13">校园融媒体 · 脱敏展示</text>
+  <text x="42" y="216" fill="#3a435c" font-family="sans-serif" font-size="13">视频号：高校新媒体中心（已隐藏院校全称）</text>
+  <text x="42" y="242" fill="#6e7790" font-family="sans-serif" font-size="12">1400+ 原创图文与短视频内容</text>
+  <rect x="42" y="268" width="160" height="40" rx="8" fill="#e9eefc"/>
+  <text x="122" y="293" text-anchor="middle" fill="#1847b8" font-family="sans-serif" font-size="14" font-weight="600">已关注官微</text>
+  <rect x="216" y="268" width="160" height="40" rx="8" fill="#e9eefc"/>
+  <text x="296" y="293" text-anchor="middle" fill="#3d4968" font-family="sans-serif" font-size="14">私信联系</text>
+  <!-- Feed cards -->
+  <rect x="34" y="340" width="352" height="148" rx="14" fill="#fff"/>
+  <text x="52" y="370" fill="#8b94ad" font-family="sans-serif" font-size="12">精选内容</text>
+  <text x="52" y="402" fill="#1a1f33" font-family="sans-serif" font-size="15" font-weight="600">【湖畔好读书】校园文化专题策划</text>
+  <text x="52" y="426" fill="#1a1f33" font-family="sans-serif" font-size="15" font-weight="600">人物访谈与内容生态记录</text>
+  <text x="52" y="462" fill="#8b94ad" font-family="sans-serif" font-size="12">阅读 398 · 赞 25 · 转发 12</text>
+  <rect x="34" y="506" width="352" height="162" rx="14" fill="#fff"/>
+  <text x="52" y="536" fill="#8b94ad" font-family="sans-serif" font-size="12">社会实践专题</text>
+  <text x="52" y="568" fill="#1a1f33" font-family="sans-serif" font-size="15" font-weight="600">【笃行乡汇】青年赴野传新知</text>
+  <text x="52" y="592" fill="#1a1f33" font-family="sans-serif" font-size="15" font-weight="600">全媒体传播与短视频矩阵</text>
+  <text x="52" y="630" fill="#8b94ad" font-family="sans-serif" font-size="12">累计播放 8,000+ · 完整截图解锁可看</text>
+  <!-- Bottom Privacy Pill -->
+  <rect x="44" y="756" width="332" height="58" rx="14" fill="#eef3ff" stroke="#bfd1ff"/>
+  <text x="210" y="782" text-anchor="middle" fill="#1847b8" font-family="sans-serif" font-size="13" font-weight="600">🔒 脱敏样机 · 院校信息已隐藏</text>
+  <text x="210" y="802" text-anchor="middle" fill="#5e72a8" font-family="sans-serif" font-size="11">解锁完整版后查看真实平台界面</text>
+</svg>

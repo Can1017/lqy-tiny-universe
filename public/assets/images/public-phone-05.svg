@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 880" role="img" aria-label="春日校园公众号推文脱敏样机">
+  <rect x="6" y="6" width="408" height="868" rx="54" fill="#141824" stroke="#30364a" stroke-width="5"/>
+  <rect x="18" y="18" width="384" height="844" rx="44" fill="#ffffff"/>
+  <circle cx="210" cy="40" r="9" fill="#141824"/>
+  <text x="38" y="128" fill="#161b2c" font-family="serif" font-size="22" font-weight="700">假如校园生活有弹幕，</text>
+  <text x="38" y="160" fill="#161b2c" font-family="serif" font-size="22" font-weight="700">你的内心 OS 是？</text>
+  <text x="38" y="192" fill="#8b94ad" font-family="sans-serif" font-size="12">原创 · 校园新媒体中心 · 春日主题排版</text>
+  <!-- Spring pastel visual card -->
+  <defs>
+    <linearGradient id="spring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3f6dc"/>
+      <stop offset="55%" stop-color="#f3fae9"/>
+      <stop offset="100%" stop-color="#dff2f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="38" y="224" width="344" height="444" rx="18" fill="url(#spring)" stroke="#cde5c8"/>
+  <circle cx="316" cy="284" r="24" fill="#ffc6c6" opacity="0.65"/>
+  <circle cx="102" cy="596" r="34" fill="#bce3d6" opacity="0.6"/>
+  <g fill="#2b4531" font-family="serif" font-size="16">
+    <text x="64" y="324">春天来了，校园里的每一片叶子</text>
+    <text x="64" y="358">都在悄悄发芽，每一缕阳光都在</text>
+    <text x="64" y="392">轻轻洒落。那些零碎的日子，</text>
+    <text x="64" y="426">其实是青春拼图上不可或缺的</text>
+    <text x="64" y="460">一块。今天，我们来聊聊那些</text>
+    <text x="64" y="494">藏在日常里的“弹幕时刻”——</text>
+  </g>
+  <rect x="64" y="540" width="160" height="32" rx="16" fill="#5aa864"/>
+  <text x="144" y="561" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="12" font-weight="600">图文视觉排版作品</text>
+  <rect x="44" y="756" width="332" height="58" rx="14" fill="#eef3ff" stroke="#bfd1ff"/>
+  <text x="210" y="782" text-anchor="middle" fill="#1847b8" font-family="sans-serif" font-size="13" font-weight="600">🔒 公众号主体名称已隐藏</text>
+  <text x="210" y="802" text-anchor="middle" fill="#5e72a8" font-family="sans-serif" font-size="11">解锁完整版可查看原始截图及推文</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="创作者星空剪影插画">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b143b"/>
+      <stop offset="52%" stop-color="#1b2e74"/>
+      <stop offset="100%" stop-color="#3c4f9f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="36%" r="44%">
+      <stop offset="0%" stop-color="#c4d6ff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#7fa4ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b143b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141e4d"/>
+      <stop offset="100%" stop-color="#080d24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#halo)"/>
+  <!-- Orbit rings & stars -->
+  <ellipse cx="300" cy="300" rx="220" ry="74" transform="rotate(-16 300 300)" fill="none" stroke="#dbe6ff" stroke-opacity="0.24" stroke-width="1.5"/>
+  <ellipse cx="300" cy="300" rx="255" ry="96" transform="rotate(-16 300 300)" fill="none" stroke="#a6c0ff" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="116" cy="142" r="2.6" fill="#fff" opacity="0.9"/>
+  <circle cx="484" cy="168" r="3" fill="#e5eeff" opacity="0.85"/>
+  <circle cx="445" cy="116" r="1.8" fill="#fff" opacity="0.7"/>
+  <circle cx="152" cy="240" r="2" fill="#c7d8ff" opacity="0.8"/>
+  <circle cx="512" cy="356" r="2.2" fill="#fff" opacity="0.75"/>
+  <path d="M474 228l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#e8efff" opacity="0.85"/>
+  <path d="M126 350l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c6d7ff" opacity="0.7"/>
+  <!-- Moon -->
+  <circle cx="468" cy="128" r="30" fill="#e7eeff" opacity="0.9"/>
+  <circle cx="480" cy="120" r="26" fill="#182969"/>
+  <!-- Silhouette creator with camera -->
+  <path d="M196 310c0-78 44-136 104-136s104 58 104 136c0 48-10 92-24 128H220c-14-36-24-80-24-128z" fill="url(#body)"/>
+  <circle cx="300" cy="276" r="64" fill="#101842"/>
+  <path d="M142 740c18-168 74-248 158-248s140 80 158 248z" fill="url(#body)"/>
+  <!-- Camera icon in hands -->
+  <rect x="234" y="420" width="132" height="84" rx="14" fill="#dbe6ff" fill-opacity="0.92"/>
+  <rect x="272" y="406" width="56" height="18" rx="6" fill="#dbe6ff" fill-opacity="0.92"/>
+  <circle cx="300" cy="462" r="27" fill="#11235f"/>
+  <circle cx="300" cy="462" r="16" fill="#3a63cc"/>
+  <circle cx="294" cy="456" r="5" fill="#e8f0ff" opacity="0.85"/>
+  <circle cx="344" cy="436" r="4.5" fill="#11235f"/>
+  <!-- Subtle viewfinder corner marks -->
+  <g stroke="#dce7ff" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <path d="M44 74V44h30M526 44h30v30M44 726v30h30M526 756h30v-30"/>
+  </g>
+  <text x="300" y="718" text-anchor="middle" fill="#dbe6ff" fill-opacity="0.82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="3">PRIVACY PROTECTED · PORTRAIT</text>
+  <text x="300" y="746" text-anchor="middle" fill="#a8beff" fill-opacity="0.72" font-family="sans-serif" font-size="13">个人照片已加密保护 · 解锁完整版可查看</text>
+</svg>

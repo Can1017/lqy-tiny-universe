@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 880" role="img" aria-label="抖音个人主页脱敏样机">
+  <rect x="6" y="6" width="408" height="868" rx="54" fill="#141824" stroke="#30364a" stroke-width="5"/>
+  <rect x="18" y="18" width="384" height="844" rx="44" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="banner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192859"/>
+      <stop offset="100%" stop-color="#4e62a8"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 62a44 44 0 0 1 44-44h296a44 44 0 0 1 44 44v150H18z" fill="url(#banner)"/>
+  <circle cx="210" cy="40" r="9" fill="#141824"/>
+  <circle cx="88" cy="144" r="40" fill="#dbe6ff" stroke="#fff" stroke-width="3"/>
+  <text x="88" y="152" text-anchor="middle" fill="#1b3275" font-family="serif" font-size="24" font-weight="700">N</text>
+  <text x="146" y="138" fill="#fff" font-family="sans-serif" font-size="21" font-weight="700">星野的电子日记</text>
+  <text x="146" y="164" fill="#d3e0ff" font-family="ui-monospace, monospace" font-size="12">ID: **********（已隐藏）</text>
+  <!-- Stats row -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="72" y="252" fill="#161b2c" font-size="18" font-weight="700">9,999</text>
+    <text x="72" y="272" fill="#828ba3" font-size="11">单条峰值</text>
+    <text x="158" y="252" fill="#161b2c" font-size="18" font-weight="700">519</text>
+    <text x="158" y="272" fill="#828ba3" font-size="11">获赞</text>
+    <text x="242" y="252" fill="#161b2c" font-size="18" font-weight="700">原创</text>
+    <text x="242" y="272" fill="#828ba3" font-size="11">视觉日志</text>
+  </g>
+  <text x="40" y="314" fill="#3a435c" font-family="sans-serif" font-size="13">用镜头收集细碎的光与日常 ✦</text>
+  <!-- 3x2 video grid -->
+  <g>
+    <rect x="34" y="352" width="112" height="162" rx="10" fill="#d8e7ff"/>
+    <rect x="154" y="352" width="112" height="162" rx="10" fill="#f7e4d4"/>
+    <rect x="274" y="352" width="112" height="162" rx="10" fill="#d8f0e2"/>
+    <rect x="34" y="524" width="112" height="162" rx="10" fill="#e5dfff"/>
+    <rect x="154" y="524" width="112" height="162" rx="10" fill="#fbe0ea"/>
+    <rect x="274" y="524" width="112" height="162" rx="10" fill="#dde8f8"/>
+    <text x="90" y="438" text-anchor="middle" fill="#1b3e96" font-family="ui-monospace, monospace" font-size="11">REEL 01</text>
+    <text x="210" y="438" text-anchor="middle" fill="#8b5526" font-family="ui-monospace, monospace" font-size="11">REEL 02</text>
+    <text x="330" y="438" text-anchor="middle" fill="#216b46" font-family="ui-monospace, monospace" font-size="11">REEL 03</text>
+    <text x="90" y="610" text-anchor="middle" fill="#4f3ca8" font-family="ui-monospace, monospace" font-size="11">REEL 04</text>
+    <text x="210" y="610" text-anchor="middle" fill="#9c2c57" font-family="ui-monospace, monospace" font-size="11">REEL 05</text>
+    <text x="330" y="610" text-anchor="middle" fill="#224c8a" font-family="ui-monospace, monospace" font-size="11">REEL 06</text>
+  </g>
+  <rect x="44" y="756" width="332" height="58" rx="14" fill="#eef3ff" stroke="#bfd1ff"/>
+  <text x="210" y="782" text-anchor="middle" fill="#1847b8" font-family="sans-serif" font-size="13" font-weight="600">🔒 个人账号 ID 已加密隐藏</text>
+  <text x="210" y="802" text-anchor="middle" fill="#5e72a8" font-family="sans-serif" font-size="11">解锁完整版可查看真实主页截图</text>
+</svg>
